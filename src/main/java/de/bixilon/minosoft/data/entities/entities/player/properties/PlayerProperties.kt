@@ -1,6 +1,6 @@
 /*
  * Minosoft
- * Copyright (C) 2020-2023 Moritz Zwerger
+ * Copyright (C) 2020-2026 Moritz Zwerger
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
@@ -16,10 +16,11 @@ package de.bixilon.minosoft.data.entities.entities.player.properties
 import com.fasterxml.jackson.annotation.JsonInclude
 import de.bixilon.kutil.json.JsonUtil.toJsonList
 import de.bixilon.kutil.string.StringUtil.formatPlaceholder
+import de.bixilon.kutil.url.URLUtil.toURL
 import de.bixilon.kutil.uuid.UUIDUtil.trim
 import de.bixilon.minosoft.assets.util.InputStreamUtil.readJsonObject
 import de.bixilon.minosoft.data.entities.entities.player.properties.textures.PlayerTextures
-import java.net.URL
+import de.bixilon.minosoft.util.UrlUtil.openStream1
 import java.util.*
 
 data class PlayerProperties(
@@ -33,7 +34,7 @@ data class PlayerProperties(
 
         fun fetch(uuid: UUID): PlayerProperties {
             val url = URL.formatPlaceholder("uuid" to uuid.trim())
-            val data = URL(url).openStream().readJsonObject()
+            val data = url.toURL().openStream1().readJsonObject()
 
             var textures: PlayerTextures? = null
 

@@ -1,6 +1,6 @@
 /*
  * Minosoft
- * Copyright (C) 2020-2023 Moritz Zwerger
+ * Copyright (C) 2020-2026 Moritz Zwerger
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
@@ -28,6 +28,7 @@ import de.bixilon.minosoft.config.profile.profiles.resources.ResourcesProfile
 import de.bixilon.minosoft.data.registries.identified.Namespaces.minosoft
 import de.bixilon.minosoft.protocol.versions.Version
 import de.bixilon.minosoft.protocol.versions.Versions
+import de.bixilon.minosoft.util.UrlUtil.openStream1
 import de.bixilon.minosoft.util.http.DownloadUtil
 import de.bixilon.minosoft.util.logging.Log
 import de.bixilon.minosoft.util.logging.LogLevels
@@ -54,7 +55,7 @@ object MinosoftMeta {
             "fullHash" to hash,
         ).toURL()
         Log.log(LogMessageType.ASSETS, LogLevels.VERBOSE) { "Downloading minosoft meta $url" }
-        val data = FileAssetsUtil.read(url.openStream(), type = FileAssetsTypes.META, compress = false, hash = HashTypes.SHA256)
+        val data = FileAssetsUtil.read(url.openStream1(), type = FileAssetsTypes.META, compress = false, hash = HashTypes.SHA256)
 
         if (data.hash != hash) {
             throw IllegalStateException("Minosoft meta data mismatch (expected=$hash, hash=${data.hash}!")

@@ -1,6 +1,6 @@
 /*
  * Minosoft
- * Copyright (C) 2020-2025 Moritz Zwerger
+ * Copyright (C) 2020-2026 Moritz Zwerger
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
@@ -36,6 +36,7 @@ import de.bixilon.minosoft.assets.util.HashTypes
 import de.bixilon.minosoft.assets.util.InputStreamUtil.readJsonObject
 import de.bixilon.minosoft.config.profile.profiles.resources.ResourcesProfile
 import de.bixilon.minosoft.data.registries.identified.ResourceLocation
+import de.bixilon.minosoft.util.UrlUtil.openStream1
 import de.bixilon.minosoft.util.json.Jackson
 import de.bixilon.minosoft.util.logging.Log
 import de.bixilon.minosoft.util.logging.LogLevels
@@ -70,7 +71,7 @@ class IndexAssetsManager(
         val data = FileAssetsUtil.read(profile.source.mojangPackages.formatPlaceholder(
             "fullHash" to indexHash,
             "filename" to "$assetsVersion.json",
-        ).toURL().openStream(), FileAssetsTypes.GAME, hash = HashTypes.SHA1).data
+        ).toURL().openStream1(), FileAssetsTypes.GAME, hash = HashTypes.SHA1).data
 
         return Jackson.MAPPER.readValue(data, Jackson.JSON_MAP_TYPE)
     }
@@ -86,7 +87,7 @@ class IndexAssetsManager(
 
         Log.log(LogMessageType.ASSETS, LogLevels.VERBOSE) { "Downloading asset $url" }
 
-        val hash = FileAssetsUtil.save(url.openStream(), type = property.type.type, hash = HashTypes.SHA1)
+        val hash = FileAssetsUtil.save(url.openStream1(), type = property.type.type, hash = HashTypes.SHA1)
         if (hash != property.hash) {
             throw IOException("Verification of asset failed (expected=${property.hash}, hash=$hash)!")
         }

@@ -1,6 +1,6 @@
 /*
  * Minosoft
- * Copyright (C) 2020-2025 Moritz Zwerger
+ * Copyright (C) 2020-2026 Moritz Zwerger
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
@@ -25,6 +25,7 @@ import de.bixilon.minosoft.assets.util.HashTypes
 import de.bixilon.minosoft.assets.util.InputStreamUtil.readMBFMap
 import de.bixilon.minosoft.config.profile.profiles.resources.ResourcesProfile
 import de.bixilon.minosoft.protocol.versions.Version
+import de.bixilon.minosoft.util.UrlUtil.openStream1
 import de.bixilon.minosoft.util.http.DownloadUtil
 import de.bixilon.minosoft.util.logging.Log
 import de.bixilon.minosoft.util.logging.LogLevels
@@ -44,7 +45,7 @@ object PixLyzerUtil {
         ).toURL()
 
         Log.log(LogMessageType.ASSETS, LogLevels.VERBOSE) { "Downloading pixlyzer data $url" }
-        val data = FileAssetsUtil.read(url.openStream(), type = FileAssetsTypes.PIXLYZER, compress = false, hash = HashTypes.SHA1)
+        val data = FileAssetsUtil.read(url.openStream1(), type = FileAssetsTypes.PIXLYZER, compress = false, hash = HashTypes.SHA1)
 
         if (data.hash != hash) {
             throw IllegalStateException("Pixlyzer data mismatch (expected=$hash, hash=${data.hash}!")

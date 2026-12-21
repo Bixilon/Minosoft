@@ -1,6 +1,6 @@
 /*
  * Minosoft
- * Copyright (C) 2020-2025 Moritz Zwerger
+ * Copyright (C) 2020-2026 Moritz Zwerger
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
  *
@@ -33,6 +33,7 @@ import de.bixilon.minosoft.data.registries.identified.Namespaces
 import de.bixilon.minosoft.data.registries.identified.ResourceLocation
 import de.bixilon.minosoft.protocol.versions.Version
 import de.bixilon.minosoft.util.KUtil.toResourceLocation
+import de.bixilon.minosoft.util.UrlUtil.openStream1
 import de.bixilon.minosoft.util.json.Jackson
 import de.bixilon.minosoft.util.logging.Log
 import de.bixilon.minosoft.util.logging.LogLevels
@@ -85,7 +86,7 @@ class JarAssetsManager(
         val downloaded = FileAssetsUtil.read(profile.source.pistonObjects.formatPlaceholder(
             "fullHash" to clientJarHash,
             "filename" to "client.jar",
-        ).toURL().openStream(), FileAssetsTypes.GAME, compress = false, hash = HashTypes.SHA1)
+        ).toURL().openStream1(), FileAssetsTypes.GAME, compress = false, hash = HashTypes.SHA1)
         check(downloaded.hash == clientJarHash) { "Minecraft client.jar verification failed!" }
 
         return ByteArrayInputStream(downloaded.data).readZipArchive()
